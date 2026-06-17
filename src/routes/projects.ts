@@ -26,7 +26,7 @@ router.post('/', authenticateJWT, async (req: JWTRequest, res) => {
   if (!parsed.success) return res.status(400).json({ error: parsed.error.errors[0].message });
   try {
     const project = await Project.create({ name: parsed.data.name, ownerId: req.userId });
-    const rawKey = `ls_${uuidv4().replace(/-/g, '')}`;
+    const rawKey = `rp_${uuidv4().replace(/-/g, '')}`;
     const apiKey = await ApiKey.create({ key: rawKey, projectId: project._id.toString(), name: 'Default Key' });
     res.status(201).json({ project, apiKey: apiKey.key });
   } catch {

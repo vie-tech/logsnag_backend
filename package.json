@@ -1,7 +1,7 @@
 {
-  "name": "logsnag-backend",
+  "name": "ripple-backend",
   "version": "1.0.0",
-  "description": "Self-hosted event tracking and alerting system",
+  "description": "Ripple — self-hosted real-time event tracking",
   "main": "dist/index.js",
   "scripts": {
     "dev": "ts-node src/index.ts",

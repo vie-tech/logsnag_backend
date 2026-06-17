@@ -28,7 +28,7 @@ router.post('/projects/:projectId/api-keys', authenticateJWT, async (req: JWTReq
   try {
     const project = await Project.findOne({ _id: req.params.projectId, ownerId: req.userId });
     if (!project) return res.status(404).json({ error: 'Project not found' });
-    const key = `ls_${uuidv4().replace(/-/g, '')}`;
+    const key = `rp_${uuidv4().replace(/-/g, '')}`;
     const apiKey = await ApiKey.create({ key, projectId: req.params.projectId, name: parsed.data.name });
     res.status(201).json({ apiKey });
   } catch {
