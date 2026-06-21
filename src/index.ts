@@ -7,7 +7,6 @@ import rateLimit from 'express-rate-limit';
 import { createServer } from 'http';
 import { WebSocketServer } from 'ws';
 import { URL } from 'url';
-
 import authRoutes from './routes/auth';
 import projectRoutes from './routes/projects';
 import eventRoutes from './routes/events';
